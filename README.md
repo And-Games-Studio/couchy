@@ -1,0 +1,14 @@
+# Couchy website
+
+The public pages of Couchy, served by GitHub Pages at https://and-games-studio.github.io/couchy/
+The app links to them (`PRIVACY_URL`, `TERMS_URL`, `DELETE_URL` and `INVITE_URL` in the app's `AppConfig.kt`).
+
+- `index.html`: home page.
+- `privacy/`: privacy policy (Play listing, App Store, the Google and Apple sign-in consent screens).
+- `terms/`: terms of use.
+- `delete/`: how to delete an account and its data (Google Play's account deletion requirement).
+- `join/`: invite links shared from the app (`join/?code=ABCD2345`). On Android it opens the app through an
+  intent link, or offers the Play Store when the app isn't installed; elsewhere it shows the code and a
+  `couchy://join/CODE` link. The App Store button waits for the app's Apple ID.
+
+Plain HTML and CSS, no build step, no requests to other servers.

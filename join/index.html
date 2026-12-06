@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Join my group · Couchy</title>
+	<meta name="description" content="You're invited to a Couchy group: a shared watchlist and a vote on what to watch tonight.">
+	<meta name="robots" content="noindex">
+	<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+	<main>
+		<div class="hero">
+			<div class="mark" aria-hidden="true">🛋️</div>
+			<a class="logo" href="../">Couchy</a>
+			<p class="tagline" id="title">You're invited to watch together</p>
+		</div>
+
+		<div class="card" style="text-align: center">
+			<p style="margin: 0" class="muted">Invite code</p>
+			<div class="code" id="code">--------</div>
+			<a class="button" id="open" href="#">Open in Couchy</a>
+			<p class="muted" id="manual">Or open Couchy, go to Together, tap Join with a code and type it.</p>
+		</div>
+
+		<div class="card" style="text-align: center" id="get">
+			<p style="margin-top: 0">Don't have Couchy yet?</p>
+			<a class="button alt" id="play" href="https://play.google.com/store/apps/details?id=games.and.couchy">Get it on Google Play</a>
+			<!-- When Couchy is on the App Store: <a class="button alt" id="appstore" href="https://apps.apple.com/app/id<Apple ID>">Download on the App Store</a> -->
+		</div>
+	</main>
+	<footer>
+		<a href="../privacy/">Privacy policy</a>
+		<a href="../terms/">Terms of use</a>
+		<p>© 2026 And Games</p>
+	</footer>
+
+	<script>
+		// The app shares .../join/?code=ABCD2345 (8 letters and digits).
+		var params = new URLSearchParams(location.search);
+		var raw = params.get("code") || location.hash.replace(/^#/, "");
+		var code = (raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+		var android = /Android/i.test(navigator.userAgent);
+		var apple = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+		var open = document.getElementById("open");
+		var appstore = document.getElementById("appstore");
+
+		if (android && appstore) appstore.style.display = "none";
+		if (apple && appstore) document.getElementById("play").style.display = "none";
+
+		if (code.length >= 6) {
+			document.getElementById("code").textContent = code;
+			// On Android an intent link opens the app, or comes back here when it isn't installed.
+			var back = location.origin + location.pathname + "?code=" + code + "&noapp=1";
+			var appLink = android
+				? "intent://join/" + code + "#Intent;scheme=couchy;package=games.and.couchy;S.browser_fallback_url=" + encodeURIComponent(back) + ";end"
+				: "couchy://join/" + code;
+			open.href = appLink;
+			if (params.get("noapp") === "1") {
+				document.getElementById("title").textContent = "Install Couchy, then come back to this link";
+			} else if (android) {
+				location.href = appLink;
+			}
+		} else {
+			document.getElementById("title").textContent = "This invite has no code";
+			open.style.display = "none";
+			document.getElementById("manual").textContent = "Ask for the invite code, then open Couchy, go to Together, tap Join with a code and type it.";
+		}
+	</script>
+</body>
+</html>
