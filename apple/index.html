@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Signing in · Couchy</title>
+	<meta name="robots" content="noindex">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+	<main>
+		<div class="hero">
+			<div class="mark" aria-hidden="true">🛋️</div>
+			<span class="logo">Couchy</span>
+			<p class="tagline" id="title">Signing you in…</p>
+		</div>
+
+		<div class="card" style="text-align: center">
+			<a class="button" id="open" href="#">Back to Couchy</a>
+			<p class="muted" id="note">If Couchy doesn't open by itself, tap the button.</p>
+		</div>
+	</main>
+	<footer>
+		<a href="../privacy/">Privacy policy</a>
+		<a href="../terms/">Terms of use</a>
+		<p>© 2026 And Games</p>
+	</footer>
+
+	<script>
+		// Sign in with Apple on Android: Apple's answer comes here from Couchy's server in the fragment
+		// (#id_token=…&state=…, with &name=… the first time, or #error=…), which never reaches a server,
+		// and goes on to the app.
+		var answer = new URLSearchParams(location.hash.replace(/^#/, ""));
+		var keep = new URLSearchParams();
+		["id_token", "state", "name", "error"].forEach(function (key) {
+			if (answer.get(key)) keep.set(key, answer.get(key));
+		});
+		// Drop the answer from the address bar and the browser's history.
+		history.replaceState(null, "", location.pathname);
+
+		var open = document.getElementById("open");
+		if (keep.get("id_token") || keep.get("error")) {
+			var appLink = "couchy://apple-callback?" + keep.toString();
+			open.href = appLink;
+			if (keep.get("error")) {
+				document.getElementById("title").textContent = keep.get("error") === "user_cancelled_authorize"
+					? "Sign-in with Apple was cancelled"
+					: "Sign-in with Apple didn't work";
+			}
+			location.href = appLink;
+		} else {
+			document.getElementById("title").textContent = "Nothing to sign in here";
+			open.style.display = "none";
+			document.getElementById("note").textContent = "Open Couchy and choose Continue with Apple.";
+		}
+	</script>
+</body>
+</html>
