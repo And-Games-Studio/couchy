@@ -3,8 +3,8 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Join my group · Couchy</title>
-	<meta name="description" content="You're invited to a Couchy group: a shared watchlist and a vote on what to watch tonight.">
+	<title>Join my group · Cozly</title>
+	<meta name="description" content="You're invited to a Cozly group: a shared watchlist and a vote on what to watch tonight.">
 	<meta name="robots" content="noindex">
 	<link rel="stylesheet" href="../style.css">
 </head>
@@ -12,21 +12,21 @@
 	<main>
 		<div class="hero">
 			<div class="mark" aria-hidden="true">🛋️</div>
-			<a class="logo" href="../">Couchy</a>
+			<a class="logo" href="../">Cozly</a>
 			<p class="tagline" id="title">You're invited to watch together</p>
 		</div>
 
 		<div class="card" style="text-align: center">
 			<p style="margin: 0" class="muted">Invite code</p>
 			<div class="code" id="code">--------</div>
-			<a class="button" id="open" href="#">Open in Couchy</a>
-			<p class="muted" id="manual">Or open Couchy, go to Together, tap Join with a code and type it.</p>
+			<a class="button" id="open" href="#">Open in Cozly</a>
+			<p class="muted" id="manual">Or open Cozly, go to Together, tap Join with a code and type it.</p>
 		</div>
 
 		<div class="card" style="text-align: center" id="get">
-			<p style="margin-top: 0">Don't have Couchy yet?</p>
+			<p style="margin-top: 0">Don't have Cozly yet?</p>
 			<a class="button alt" id="play" href="https://play.google.com/store/apps/details?id=games.and.couchy">Get it on Google Play</a>
-			<!-- When Couchy is on the App Store: <a class="button alt" id="appstore" href="https://apps.apple.com/app/id<Apple ID>">Download on the App Store</a> -->
+			<!-- When Cozly is on the App Store: <a class="button alt" id="appstore" href="https://apps.apple.com/app/id<Apple ID>">Download on the App Store</a> -->
 		</div>
 	</main>
 	<footer>
@@ -57,14 +57,14 @@
 				: "couchy://join/" + code;
 			open.href = appLink;
 			if (params.get("noapp") === "1") {
-				document.getElementById("title").textContent = "Install Couchy, then come back to this link";
+				document.getElementById("title").textContent = "Install Cozly, then come back to this link";
 			} else if (android) {
 				location.href = appLink;
 			}
 		} else {
 			document.getElementById("title").textContent = "This invite has no code";
 			open.style.display = "none";
-			document.getElementById("manual").textContent = "Ask for the invite code, then open Couchy, go to Together, tap Join with a code and type it.";
+			document.getElementById("manual").textContent = "Ask for the invite code, then open Cozly, go to Together, tap Join with a code and type it.";
 		}
 	</script>
 </body>

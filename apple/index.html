@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Signing in · Couchy</title>
+	<title>Signing in · Cozly</title>
 	<meta name="robots" content="noindex">
 	<meta name="referrer" content="no-referrer">
 	<link rel="stylesheet" href="../style.css">
@@ -12,13 +12,13 @@
 	<main>
 		<div class="hero">
 			<div class="mark" aria-hidden="true">🛋️</div>
-			<span class="logo">Couchy</span>
+			<span class="logo">Cozly</span>
 			<p class="tagline" id="title">Signing you in…</p>
 		</div>
 
 		<div class="card" style="text-align: center">
-			<a class="button" id="open" href="#">Back to Couchy</a>
-			<p class="muted" id="note">If Couchy doesn't open by itself, tap the button.</p>
+			<a class="button" id="open" href="#">Back to Cozly</a>
+			<p class="muted" id="note">If Cozly doesn't open by itself, tap the button.</p>
 		</div>
 	</main>
 	<footer>
@@ -28,7 +28,7 @@
 	</footer>
 
 	<script>
-		// Sign in with Apple on Android: Apple's answer comes here from Couchy's server in the fragment
+		// Sign in with Apple on Android: Apple's answer comes here from Cozly's server in the fragment
 		// (#id_token=…&state=…, with &name=… the first time, or #error=…), which never reaches a server,
 		// and goes on to the app.
 		var answer = new URLSearchParams(location.hash.replace(/^#/, ""));
@@ -52,7 +52,7 @@
 		} else {
 			document.getElementById("title").textContent = "Nothing to sign in here";
 			open.style.display = "none";
-			document.getElementById("note").textContent = "Open Couchy and choose Continue with Apple.";
+			document.getElementById("note").textContent = "Open Cozly and choose Continue with Apple.";
 		}
 	</script>
 </body>
