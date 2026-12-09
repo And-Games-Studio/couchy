@@ -1,8 +1,9 @@
 # Cozly website
 
-The public pages of Cozly, served by GitHub Pages at https://and-games-studio.github.io/couchy/
-The app was called Couchy until 9 December 2026: the address, the repository and the `couchy://` links keep
-that name, because installed apps, Play Console and the sign-in setup point to them.
+The public pages of Cozly, served by GitHub Pages at https://and-games-studio.github.io/cozly/
+The app was called Couchy until 9 December 2026; the repository and the address were renamed the same day
+(the old address, .../couchy/, no longer answers). The `couchy://` links keep the old name: installed apps
+only open those.
 The app links to them (`PRIVACY_URL`, `TERMS_URL`, `DELETE_URL` and `INVITE_URL` in the app's `AppConfig.kt`).
 
 - `index.html`: home page.
