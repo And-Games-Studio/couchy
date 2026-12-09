@@ -11,7 +11,7 @@ The app links to them (`PRIVACY_URL`, `TERMS_URL`, `DELETE_URL` and `INVITE_URL`
 - `delete/`: how to delete an account and its data (Google Play's account deletion requirement).
 - `join/`: invite links shared from the app (`join/?code=ABCD2345`). On Android it opens the app through an
   intent link, or offers the Play Store when the app isn't installed; elsewhere it shows the code and a
-  `couchy://join/CODE` link. The App Store button waits for the app's Apple ID.
+  `couchy://join/CODE` link. The App Store button (Apple ID 6845104160, "Cozly: Watch Together") waits, commented out, until the app is on the App Store.
 - `apple/`: Sign in with Apple on Android. Apple's answer comes from the app's `apple-callback` edge function
   in the URL fragment (`#id_token=…&state=…`, never sent to a server) and the page opens
   `couchy://apple-callback` with it. Not linked from anywhere, `noindex`.
